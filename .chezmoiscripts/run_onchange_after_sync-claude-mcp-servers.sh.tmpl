@@ -19,5 +19,5 @@ if command -v 1password-mcp >/dev/null 2>&1; then
 fi
 
 {{ if eq .chezmoi.os "darwin" -}}
-add_server chrome-devtools '{"type":"stdio","command":"pnpm","args":["dlx","chrome-devtools-mcp@latest","--executablePath","/Applications/Helium.app/Contents/MacOS/Helium","--userDataDir","{{ .chezmoi.homeDir }}/.cache/chrome-devtools-mcp/helium-profile"],"env":{}}'
+add_server chrome-devtools '{"type":"stdio","command":"pnpm","args":["dlx","chrome-devtools-mcp@latest","--executablePath","/Applications/Helium.app/Contents/MacOS/Helium","--isolated"],"env":{}}'
 {{ end -}}
