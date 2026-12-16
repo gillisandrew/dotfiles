@@ -23,6 +23,8 @@ terraform = "latest"
 yq = "latest"
 godot = "4.7.2-stable"
 "npm:typescript" = "latest"
+"npm:typescript-language-server" = "latest"
+"pipx:semgrep" = "latest"
 "github:qarmin/czkawka" = { version = "latest", asset_pattern = "mac_krokiet_arm64", bin = "krokiet" }
 
 [settings]
