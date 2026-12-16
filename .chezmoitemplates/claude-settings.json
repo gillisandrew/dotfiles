@@ -55,23 +55,21 @@
     ]
   },
   "extraKnownMarketplaces": {
-    "obsidian-skills": { "source": { "source": "github", "repo": "kepano/obsidian-skills" } },
+    "obsidian-skills": { "source": { "source": "github", "repo": "obsidianmd/obsidian-skills" } },
     "cooklang-skills": { "source": { "source": "github", "repo": "cooklang/cooklang-skills" } },
     "cloudflare": { "source": { "source": "github", "repo": "cloudflare/skills" } },
     "ancci": { "source": { "source": "github", "repo": "gillisandrew/ancci" }, "autoUpdate": true },
-    "typesafe-ai": { "source": { "source": "github", "repo": "typesafe-ai/skills" } },
-    "emdash": { "source": { "source": "github", "repo": "emdash-cms/skills" } },
     "impeccable": { "source": { "source": "git", "url": "https://github.com/pbakaus/impeccable.git" } },
-    "claude-code-mods": { "source": { "source": "github", "repo": "ray-amjad/claude-code-mods" } },
-    "claude-kit": { "source": { "source": "github", "repo": "gillisandrew/claude-kit" }, "autoUpdate": true }
+    "claude-kit": { "source": { "source": "github", "repo": "gillisandrew/claude-kit" }, "autoUpdate": true },
+    "i-have-adhd": { "source": { "source": "github", "repo": "ayghri/i-have-adhd" } },
+    "googlechrome": { "source": { "source": "github", "repo": "GoogleChrome/modern-web-guidance" } }
   },
   "enabledPlugins": {
     "context7@claude-plugins-official": true,
+    "i-have-adhd@i-have-adhd": true,
+    "modern-web-guidance@googlechrome": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "typesafe@typesafe-ai": true,
     "impeccable@impeccable": true,
-    "decision-tree@claude-code-mods": true,
-    "diagram-pane@claude-code-mods": true,
     "kit@claude-kit": true,
     "cloudflare@cloudflare": true
   },
