@@ -3,7 +3,8 @@ import = ["~/.config/fnox/local.toml"]
 
 [providers.op]
 type = "1password"
-vault = "Dev"
+account = "my.1password.ca"
+vault = "Private"
 
 
 [mcp]

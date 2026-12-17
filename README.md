@@ -33,7 +33,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/gillisandrew/dotfiles/ma
 
 **GitHub Codespaces:** Automatic — GitHub clones repos named `dotfiles` and runs `install.sh`. AWS is disabled; email is read from `GIT_AUTHOR_EMAIL`.
 
-**Private config:** `.private/` holds age-encrypted files, decrypted with `~/.config/chezmoi/key.txt`. `install.sh` restores the key from `$CHEZMOI_AGE_KEY` (set it as a Codespaces or devcontainer secret) or, interactively, from 1Password (`op://Personal/chezmoi age key/content`). Without the key, the public config applies. Edit a private file with `chezmoi decrypt .private/<file>.age`, then re-encrypt with `chezmoi encrypt`.
+**Private config:** `.private/` holds age-encrypted files, decrypted with `~/.config/chezmoi/key.txt`. `install.sh` restores the key from `$CHEZMOI_AGE_KEY` (set it as a Codespaces or devcontainer secret) or, interactively, from 1Password (`op://Private/chezmoi age key/content` in my.1password.ca). Without the key, the public config applies. Edit a private file with `chezmoi decrypt .private/<file>.age`, then re-encrypt with `chezmoi encrypt`.
 
 ## Shell setup
 
@@ -167,4 +167,4 @@ git add -A && git commit -m "update zshrc" && git push
 chezmoi update
 ```
 
-On a new machine, fnox reads secrets from 1Password (vault `Dev`, items `fnox-<project>`). After `chezmoi apply`, sign in to the 1Password app and enable Settings → Developer → Integrate with 1Password CLI.
+On a new machine, fnox reads secrets from 1Password (account `my.1password.ca`, vault `Private`, items `fnox-<project>` tagged `Dev`). After `chezmoi apply`, sign in to the 1Password app and enable Settings → Developer → Integrate with 1Password CLI.

@@ -72,7 +72,8 @@ fi
 # interactive on macOS (Bitwarden only as a fallback if bw is already installed).
 # Without it, chezmoi applies the public config only.
 age_key="$HOME/.config/chezmoi/key.txt"
-op_ref="op://Personal/chezmoi age key/content"
+op_account="my.1password.ca"
+op_ref="op://Private/chezmoi age key/content"
 save_age_key() {
   local tmp
   tmp="$(mktemp)"; chmod 600 "$tmp"
@@ -98,7 +99,7 @@ else
     printf '%s\n' "$CHEZMOI_AGE_KEY" | save_age_key && echo "==> Restored age key from CHEZMOI_AGE_KEY"
   elif [ -t 0 ] && command -v op >/dev/null 2>&1; then
     echo "==> Restoring age key from 1Password..."
-    if op read "$op_ref" | save_age_key; then
+    if op read --account "$op_account" "$op_ref" | save_age_key; then
       echo "==> Restored age key from 1Password"
     else
       echo "==> Could not read the age key from 1Password ($op_ref); private config skipped"
