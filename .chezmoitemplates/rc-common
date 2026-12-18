@@ -1,8 +1,6 @@
 if [ "$DOTFILES_ENV" = "macos" ]; then
   if [ -S "$HOME/.1password/agent.sock" ]; then
     export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
-  elif [ -S "$HOME/.bitwarden-ssh-agent.sock" ]; then
-    export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
   fi
 fi
 

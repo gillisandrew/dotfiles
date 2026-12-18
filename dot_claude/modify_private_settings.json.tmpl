@@ -1,6 +1,6 @@
 #!/bin/sh
 # Merge the tracked base (.chezmoitemplates/claude-settings.json), overlaid with
-# private settings from Bitwarden (.chezmoitemplates/claude-private), into the live
+# private settings (.chezmoitemplates/claude-private), into the live
 # ~/.claude/settings.json without clobbering keys Claude Code writes itself.
 #   - top-level scalars/lists: base wins
 #   - top-level objects: merged one level deep, base wins per key

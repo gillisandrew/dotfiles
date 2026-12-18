@@ -69,7 +69,7 @@ fi
 
 # --- Restore age key (decrypts private config in .private/) ---
 # From $CHEZMOI_AGE_KEY (devcontainer/Codespaces secret), else 1Password when
-# interactive on macOS (Bitwarden only as a fallback if bw is already installed).
+# interactive on macOS.
 # Without it, chezmoi applies the public config only.
 age_key="$HOME/.config/chezmoi/key.txt"
 op_account="my.1password.ca"
@@ -104,12 +104,6 @@ else
     else
       echo "==> Could not read the age key from 1Password ($op_ref); private config skipped"
     fi
-  elif [ -t 0 ] && command -v bw >/dev/null 2>&1; then
-    echo "==> Restoring age key from Bitwarden (fallback)..."
-    bw login --check >/dev/null 2>&1 || bw login
-    BW_SESSION="$(bw unlock --raw)"
-    bw get notes "chezmoi age key" --session "$BW_SESSION" | save_age_key || echo "==> Bitwarden note did not contain an age key"
-    bw lock >/dev/null
   else
     echo "==> No age key (set CHEZMOI_AGE_KEY or sign in to 1Password); private config skipped"
   fi
